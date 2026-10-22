@@ -45,7 +45,7 @@ The general workflow is:
 1.  Bulk RNA-seq data
 2.  Cell signature estimation: (EPIC / xCell / MCP-counter / Custom
     signatures)
-3.  cellsemble.result object
+3.  cellsemble_result object
 
 -   Statistical analysis (compare/delta)
 -   Visualization (heatmap/dimred/boxplot)
@@ -94,13 +94,13 @@ Example:
 
 cellsembleR provides multiple approaches:
 
--   cellsemble.epic.run(): Estimate immune and stromal cell fractions
+-   cellsemble_epic_run(): Estimate immune and stromal cell fractions
     using EPIC.
--   cellsemble.xcell.run(): Estimate a broad landscape of immune and
-    stromal signatures using xCell.
--   cellsemble.mcp.run(): Estimate cellular populations using
+-   cellsemble_xcell_run(): Estimate a broad landscape of immune and
+    stromal signatures using xcell.
+-   cellsemble_mcp_run(): Estimate cellular populations using
     MCP-counter.
--   cellsemble.custom.run(): Calculate user-defined biological
+-   cellsemble_custom_run(): Calculate user-defined biological
     signatures from custom gene lists.
 
 Example:
@@ -108,12 +108,12 @@ Example:
 ``` r
 
 # EPIC-based signatures
-res <- cellsemble.epic.run(
+res <- cellsemble_epic_run(
     project = my_project
 )
 
 # Custom biological signatures
-res <- cellsemble.custom.run(
+res <- cellsemble_custom_run(
     project = my_project,
     gene_sets = signatures
 )
@@ -121,13 +121,13 @@ res <- cellsemble.custom.run(
 
 ## Signature Exploration and Statistics
 
-After generating a cellsemble.result object:
+After generating a cellsemble_result object:
 
 ### Compare signatures between groups
 
 ``` r
 
-comparison <- cellsemble.compare(
+comparison <- cellsemble_compare(
     res
 )
 ```
@@ -143,7 +143,7 @@ Performs statistical testing between two groups, including:
 
 ``` r
 
-cellsemble.delta(
+cellsemble_delta(
     comparison
 )
 ```
@@ -155,7 +155,7 @@ programs enriched in each group.
 
 ``` r
 
-cellsemble.boxplot(
+cellsemble_boxplot(
     res,
     signature = "T_cells"
 )
@@ -167,7 +167,7 @@ Visualizes signature distributions across experimental groups.
 
 ``` r
 
-cellsemble.association(
+cellsemble_association(
     res
 )
 ```
@@ -183,7 +183,7 @@ Supports:
 
 ``` r
 
-cellsemble.dimred(
+cellsemble_dimred(
     res,
     method = "umap"
 )
@@ -200,7 +200,7 @@ Available methods:
 
 ``` r
 
-cellsemble.heatmap(
+cellsemble_heatmap(
     res
 )
 ```
@@ -239,7 +239,7 @@ T_cells = c(
 )
 )
 
-res <- cellsemble.custom.run(
+res <- cellsemble_custom_run(
     project = my_project,
     signatures = cells_signature
 )
@@ -253,7 +253,7 @@ parent_sets <- list(
     T_cells = "Lymphocytes"
 )
 
-res <- cellsemble.custom.run(
+res <- cellsemble_custom_run(
     project = my_project,
     signatures = cells_signatures,
     parent_sets = parent_sets,
@@ -268,13 +268,13 @@ accounting for broader cellular identities.
 
 Most functions return structured S3 objects:
 
--   cellsemble.result
--   cellsemble.compare
--   cellsemble.delta
--   cellsemble.corr
--   cellsemble.dimred
--   cellsemble.heatmap
--   cellsemble.boxplot
+-   cellsemble_result
+-   cellsemble_compare
+-   cellsemble_delta
+-   cellsemble_corr
+-   cellsemble_dimred
+-   cellsemble_heatmap
+-   cellsemble_boxplot
 
 These objects store both results and analysis parameters, facilitating
 reproducibility and downstream exploration.
@@ -284,27 +284,27 @@ reproducibility and downstream exploration.
 ``` r
 
 # Estimate cellular signatures
-res <- cellsemble.epic.run(
+res <- cellsemble_epic_run(
     project = my_project
 )
 
 # Compare groups
-comp <- cellsemble.compare(
+comp <- cellsemble_compare(
     res
 )
 
 # Visualize differences
-cellsemble.delta(
+cellsemble_delta(
     comp
 )
 
 # Heatmap visualization
-cellsemble.heatmap(
+cellsemble_heatmap(
     res
 )
 
 # Dimensional reduction
-cellsemble.dimred(
+cellsemble_dimred(
     res,
     method = "pca"
 )

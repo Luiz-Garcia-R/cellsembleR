@@ -5,7 +5,7 @@
 #' aligned and converted to gene symbols, duplicated symbols are aggregated,
 #' and optional gene-wise Z-score normalization can be applied prior to
 #' scoring. The resulting signature scores are returned as a standardized
-#' \code{cellsemble.result} object that can be used in downstream analyses such
+#' \code{cellsemble_result} object that can be used in downstream analyses such
 #' as group comparisons and visualization.
 #'
 #' This function enables users to score custom biological programs,
@@ -35,7 +35,7 @@
 #'   gene set coverage statistics.
 #'
 #' @return
-#' An object of class \code{cellsemble.result} containing:
+#' An object of class \code{cellsemble_result} containing:
 #' \itemize{
 #'   \item Sample-level signature scores.
 #'   \item Gene set coverage statistics.
@@ -80,7 +80,7 @@
 #'    )
 #' )
 #'
-#' res <- cellsemble.custom.run(
+#' res <- cellsemble_custom_run(
 #' project = proj,
 #' signatures = signatures
 #' )
@@ -109,7 +109,7 @@
 #'   T_cells = "Lymphocytes"
 #' )
 #'
-#' res <- cellsemble.custom.run(
+#' res <- cellsemble_custom_run(
 #'   project = proj,
 #'   signatures = signatures,
 #'   parent_sets = parent_sets,
@@ -118,15 +118,15 @@
 #'}
 #'
 #' @seealso
-#' \code{\link{cellsemble.compare}},
-#' \code{\link{cellsemble.boxplot}},
-#' \code{\link{cellsemble.epic.run}},
-#' \code{\link{cellsemble.mcp.run}},
-#' \code{\link{cellsemble.xcell.run}}
+#' \code{\link{cellsemble_compare}},
+#' \code{\link{cellsemble_boxplot}},
+#' \code{\link{cellsemble_epic_run}},
+#' \code{\link{cellsemble_mcp_run}},
+#' \code{\link{cellsemble_xcell_run}}
 #'
 #' @export
 
-cellsemble.custom.run <- function(project,
+cellsemble_custom_run <- function(project,
                                   signatures,
                                   parent_sets = NULL,
                                   adjustment = c("none", "subtract"),
@@ -288,7 +288,7 @@ obj <- list(
   )
 )
 
-class(obj) <- "cellsemble.result"
+class(obj) <- "cellsemble_result"
 
 # =============================================================================
 # 8. Console summary
