@@ -79,9 +79,9 @@ cellsemble_xcell_run <- function(
 # 1. Get data
 # =============================================================================
 
-  expr_matrix <- .cs_get_expr(project, id)
-metadata    <- .cs_get_meta(project, id)
-gene_annot  <- .cs_get_gene_annot(project, id)
+expr_matrix <- .cs_get_expr(project)
+metadata    <- .cs_get_meta(project)
+gene_annot  <- .cs_get_gene_annot(project)
 
 if (is.null(expr_matrix)) {
   stop("Expression matrix not found.")

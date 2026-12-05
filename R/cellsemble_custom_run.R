@@ -24,8 +24,6 @@
 #' @param adjustment Character string specifying whether parent signature
 #'   adjustment should be performed. Options are \code{"none"} (default) or
 #'   \code{"subtract"}.
-#' @param id Optional dataset identifier. Required only when
-#'   \code{project} contains multiple datasets.
 #' @param zscore Logical. If \code{TRUE}, gene-wise Z-score normalization is
 #'   applied before signature scoring.
 #' @param store_matrix Logical. If \code{TRUE}, processed expression matrices
@@ -130,7 +128,6 @@ cellsemble_custom_run <- function(project,
                                   signatures,
                                   parent_sets = NULL,
                                   adjustment = c("none", "subtract"),
-                                  id = NULL,
                                   zscore = TRUE,
                                   store_matrix = FALSE,
                                   verbose = TRUE) {
@@ -141,9 +138,9 @@ adjustment <- match.arg(adjustment)
 # 1. Get data
 # =============================================================================
 
-expr_matrix <- .cs_get_expr(project, id)
-metadata    <- .cs_get_meta(project, id)
-gene_annot  <- .cs_get_gene_annot(project, id)
+expr_matrix <- .cs_get_expr(project)
+metadata    <- .cs_get_meta(project)
+gene_annot  <- .cs_get_gene_annot(project)
 
 if (is.null(expr_matrix)) stop("Expression matrix not found.")
 

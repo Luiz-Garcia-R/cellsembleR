@@ -9,7 +9,6 @@ cellsemble_custom_run(
   signatures,
   parent_sets = NULL,
   adjustment = c("none", "subtract"),
-  id = NULL,
   zscore = TRUE,
   store_matrix = FALSE,
   verbose = TRUE
@@ -32,9 +31,6 @@ signature score from the child signature score.}
 \item{adjustment}{Character string specifying whether parent signature
 adjustment should be performed. Options are \code{"none"} (default) or
 \code{"subtract"}.}
-
-\item{id}{Optional dataset identifier. Required only when
-\code{project} contains multiple datasets.}
 
 \item{zscore}{Logical. If \code{TRUE}, gene-wise Z-score normalization is
 applied before signature scoring.}

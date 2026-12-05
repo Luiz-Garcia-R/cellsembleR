@@ -1,7 +1,7 @@
 .onAttach <- function(libname, pkgname) {
 
   version_text <- paste0(
-    "cellsembleR v.",
+    "cellsembleR v",
     utils::packageVersion("cellsembleR")
   )
 

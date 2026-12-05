@@ -138,24 +138,6 @@ return(p_mat)
 }
 
 # =============================================================================
-# Get features
-# =============================================================================
-#' @keywords internal
-
-.cs_get_features <- function(x) {
-
-if (!is.null(x$signatures)) {
-  return(names(x$signatures))
-}
-
-if (!is.null(x$signatures)) {
-  return(x$signatures)
-}
-
-stop("No features/signatures found.")
-}
-
-# =============================================================================
 # Check dependencies
 # =============================================================================
 #' @keywords internal
@@ -217,16 +199,75 @@ stop(
 }
 
 # =============================================================================
+# Align gene annotation
+# =============================================================================
+#' @keywords internal
+
+.cs_align_gene_annot <- function(gene_annotation, expr_mat) {
+
+  if (is.null(gene_annotation)) {
+    stop("Gene annotation not found.")
+  }
+
+  if (!is.data.frame(gene_annotation)) {
+    stop("'gene_annotation' must be a data.frame.")
+  }
+
+  required_cols <- "gene_id"
+
+  missing_cols <- setdiff(
+    required_cols,
+    colnames(gene_annotation)
+  )
+
+  if (length(missing_cols) > 0) {
+    stop(
+      "Missing required annotation columns: ",
+      paste(missing_cols, collapse = ", ")
+    )
+  }
+
+  genes_expr <- rownames(expr_mat)
+
+  if (is.null(genes_expr)) {
+    stop("Expression matrix must have rownames.")
+  }
+
+  genes_expr_clean <- sub("\\..*$", "", genes_expr)
+
+  gene_annotation$gene_id <- sub(
+    "\\..*$",
+    "",
+    gene_annotation$gene_id
+  )
+
+  idx <- match(
+    genes_expr_clean,
+    gene_annotation$gene_id
+  )
+
+  aligned <- gene_annotation[idx, , drop = FALSE]
+
+  aligned$gene_id <- genes_expr_clean
+
+  return(aligned)
+}
+
+
+# =============================================================================
 # CS Prepare
 # =============================================================================
 #' @keywords internal
 
-.cs_prepare_expression_for_method <- function(project, id = NULL, method = c("mcp_counter", "epic", "xcell")) {
+.cs_prepare_expression_for_method <- function(
+    project,
+    method = c("mcp_counter", "epic", "xcell")
+) {
 
 method <- match.arg(method)
 
-expr_matrix <- .cs_get_expr(project, id)
-gene_annot  <- .cs_get_gene_annot(project, id)
+expr_matrix <- .cs_get_expr(project)
+gene_annot  <- .cs_get_gene_annot(project)
 
 if (is.null(expr_matrix) || is.null(gene_annot)) {
   stop("Missing expression or annotation.")
@@ -235,19 +276,22 @@ if (is.null(expr_matrix) || is.null(gene_annot)) {
 expr_matrix <- as.matrix(expr_matrix)
 
 # ===============================================
-# align annotation
+# Align annotation
 # ===============================================
 
-gene_annot <- .cs_align_gene_annot(gene_annot, expr_matrix)
+gene_annot <- .cs_align_gene_annot(
+  gene_annot,
+  expr_matrix
+)
 
 # ===============================================
-# resolve gene symbols (non destructive)
+# Resolve gene symbols (non destructive)
 # ===============================================
 
 gene_symbol <- gene_annot$symbol
 gene_id     <- gene_annot$gene_id
 
-# fallback if symbol is unusable
+# Fallback if symbol is unusable
 if (all(is.na(gene_symbol)) || method == "mcp_counter") {
 
   gene_symbol <- AnnotationDbi::mapIds(
@@ -260,18 +304,17 @@ if (all(is.na(gene_symbol)) || method == "mcp_counter") {
 }
 
 # ===============================================
-# method-specific filtering rules
+# Method-specific filtering rules
 # ===============================================
 
 valid <- !is.na(gene_symbol) & gene_symbol != ""
 
 if (method == "mcp_counter") {
-  # MCP is strict
   valid <- valid & !grepl("^LOC", gene_symbol)
 }
 
 # ===============================================
-# build safe matrix (DO NOT mutate project)
+# Build safe matrix (DO NOT mutate project)
 # ===============================================
 
 expr_matrix <- expr_matrix[valid, , drop = FALSE]
@@ -279,10 +322,13 @@ gene_symbol <- gene_symbol[valid]
 
 rownames(expr_matrix) <- gene_symbol
 
-# collapse duplicates safely
-expr_matrix <- rowsum(expr_matrix, group = rownames(expr_matrix))
+# Collapse duplicated symbols
+expr_matrix <- rowsum(
+  expr_matrix,
+  group = rownames(expr_matrix)
+)
 
-return(expr_matrix)
+  return(expr_matrix)
 }
 
 # =============================================================================
