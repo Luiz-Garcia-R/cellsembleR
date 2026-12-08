@@ -1,3 +1,7 @@
+# =============================================================================
+# CELLSEMBLE COMPARE
+# =============================================================================
+
 #' Compare cell signature scores between experimental groups
 #'
 #' Performs statistical comparisons of cell signature scores or custom

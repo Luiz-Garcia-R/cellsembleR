@@ -10,7 +10,8 @@ cellsemble_delta(
   title = "Differential Cellsemble Scores",
   significance = TRUE,
   alpha = 0.05,
-  sort = TRUE
+  sort = TRUE,
+  colors = NULL
 )
 }
 \arguments{
@@ -34,6 +35,9 @@ significance labels. Default is \code{0.05}.}
 
 \item{sort}{Logical. If \code{TRUE}, signatures are ordered according to
 the selected metric.}
+
+\item{colors}{Character. Optional bar colors. Default \code{"#2166ac"} and
+\code{"#b2182b"}.}
 }
 \value{
 An object of class \code{cellsemble_delta} containing:
@@ -73,21 +77,18 @@ correspond to adjusted p-values after multiple testing correction.
 \dontrun{
 
 # Compare signatures between two groups
-
 comparison <- cellsemble_compare(
   comparison,
   group_col = "Group"
 )
 
 # Visualize effect sizes
-
 delta <- cellsemble_delta(
   comparison,
   metric = "effect_size"
 )
 
 # Visualize absolute score differences
-
 delta <- cellsemble_delta(
   comparison,
   metric = "difference"

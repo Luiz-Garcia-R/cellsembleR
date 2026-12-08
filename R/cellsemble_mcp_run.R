@@ -1,3 +1,7 @@
+# =============================================================================
+# CELLSEMBLE MCP RUN
+# =============================================================================
+
 #' Estimate cell-type abundance using MCP-counter
 #'
 #' Performs cell-type abundance estimation using the MCP-counter algorithm.

@@ -1,3 +1,7 @@
+# =============================================================================
+# CELLSEMBLE CUSTOM RUN
+# =============================================================================
+
 #' Score custom gene signatures from bulk transcriptomic data
 #'
 #' Computes sample-level scores for user-defined gene signatures by averaging

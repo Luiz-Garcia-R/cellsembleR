@@ -1,3 +1,7 @@
+# =============================================================================
+# CELLSEMBLE EPIC RUN
+# =============================================================================
+
 #' Estimate cell-type composition using EPIC
 #'
 #' Performs cell-type deconvolution using the EPIC algorithm through the

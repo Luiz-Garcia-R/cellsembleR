@@ -1,3 +1,7 @@
+# =============================================================================
+# CELLSEMBLE ASSOCIATION
+# =============================================================================
+
 #' Evaluate associations between cell signatures and molecular features
 #'
 #' Computes pairwise correlations between cell signatures, custom biological

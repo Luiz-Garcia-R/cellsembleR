@@ -1,6 +1,6 @@
 Package: cellsembleR
 Title: A Framework for Signature-Based Cellular and Biological Program Profiling from Transcriptomic Data
-Version: 0.2.1
+Version: 0.2.2
 Authors@R:
     person("Luiz Fernando", "Cardoso Garcia",
            email = "luiz.cardoso@ufpr.br",
@@ -42,4 +42,4 @@ Suggests:
 Depends: R (>= 4.1.0)
 NeedsCompilation: no
 Maintainer: Luiz Garcia <luiz.cardoso@ufpr.br>
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

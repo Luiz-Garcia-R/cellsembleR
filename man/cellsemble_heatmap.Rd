@@ -12,7 +12,8 @@ cellsemble_heatmap(
   cluster_rows = TRUE,
   cluster_cols = TRUE,
   show_rownames = TRUE,
-  show_colnames = TRUE
+  show_colnames = TRUE,
+  colors = NULL
 )
 }
 \arguments{
@@ -39,6 +40,11 @@ applied to columns.}
 \item{show_rownames}{Logical. Whether sample names should be displayed.}
 
 \item{show_colnames}{Logical. Whether signature names should be displayed.}
+
+\item{colors}{Optional character vector defining the colors assigned to
+experimental groups. Can be an unnamed vector, with colors assigned
+according to the order of groups, or a named vector, with group names
+explicitly matched to colors. If \code{NULL}, a default palette is used.}
 }
 \value{
 An object of class \code{cellsemble_heatmap} containing:
